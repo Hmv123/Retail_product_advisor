@@ -10,16 +10,13 @@ df = pd.read_csv(r'src\Prod_recommendation\Input\Ecommerce_Product_List.csv')
 
 
 #LLM to extract the required columns from the dataset
-# Updated import path for output parsers:
+
 from langchain_core.output_parsers.string import StrOutputParser
-# Removed chain decorator import as it's deprecated or moved
 from langchain.schema.runnable import RunnablePassthrough
 from operator import itemgetter
-# Updated import paths for prompt templates:
 from langchain.prompts import ChatPromptTemplate
 from langchain_openai import ChatOpenAI
 
-# Updated parameter name from model_name to model:
 chatgpt = ChatOpenAI(model='gpt-4o-mini', temperature=0,api_key=api_key)
 
 # Function to filter the DataFrame based on the query
